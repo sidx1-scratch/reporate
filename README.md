@@ -20,10 +20,9 @@ npm start
 Open `http://localhost:3000`.
 
 Get a free OpenRouter key at [openrouter.ai/keys](https://openrouter.ai/keys).
-By default this uses OpenRouter's free-model router (`openrouter/free`), which
-selects an available free model — no payment required. To pin a specific model,
-set `OPENROUTER_MODEL` in `.env` to an ID from
-[OpenRouter's free models](https://openrouter.ai/models?q=free).
+By default this uses NVIDIA Nemotron 3 Ultra 550B on OpenRouter's free tier
+(`nvidia/nemotron-3-ultra-550b-a55b:free`). To use another model, set
+`OPENROUTER_MODEL` in `.env` to its OpenRouter model ID.
 
 ## Deploy to Vercel
 
@@ -31,7 +30,7 @@ set `OPENROUTER_MODEL` in `.env` to an ID from
 2. Import it on [vercel.com/new](https://vercel.com/new).
 3. In the project's **Settings → Environment Variables**, add:
    - `OPENROUTER_API_KEY` — your key (kept server-side, never sent to the browser)
-   - `OPENROUTER_MODEL` — optional model ID override (defaults to `openrouter/free`)
+   - `OPENROUTER_MODEL` — optional model ID override (defaults to NVIDIA Nemotron 3 Ultra 550B)
 4. Deploy. Vercel auto-detects `api/review.js` as a serverless function and
    serves the rest of the repo as static files — no extra config needed.
 
