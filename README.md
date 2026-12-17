@@ -20,10 +20,10 @@ npm start
 Open `http://localhost:3000`.
 
 Get a free OpenRouter key at [openrouter.ai/keys](https://openrouter.ai/keys).
-By default this uses a free model (`meta-llama/llama-3.3-70b-instruct:free`) —
-no payment required. Free model IDs occasionally rotate on OpenRouter's end;
-if it starts erroring, check [openrouter.ai/models?q=free](https://openrouter.ai/models?q=free)
-and set `OPENROUTER_MODEL` in `.env` to a current one.
+By default this uses OpenRouter's free-model router (`openrouter/free`), which
+selects an available free model — no payment required. To pin a specific model,
+set `OPENROUTER_MODEL` in `.env` to an ID from
+[OpenRouter's free models](https://openrouter.ai/models?q=free).
 
 ## Deploy to Vercel
 
@@ -31,7 +31,7 @@ and set `OPENROUTER_MODEL` in `.env` to a current one.
 2. Import it on [vercel.com/new](https://vercel.com/new).
 3. In the project's **Settings → Environment Variables**, add:
    - `OPENROUTER_API_KEY` — your key (kept server-side, never sent to the browser)
-   - `OPENROUTER_MODEL` — optional override
+   - `OPENROUTER_MODEL` — optional model ID override (defaults to `openrouter/free`)
 4. Deploy. Vercel auto-detects `api/review.js` as a serverless function and
    serves the rest of the repo as static files — no extra config needed.
 

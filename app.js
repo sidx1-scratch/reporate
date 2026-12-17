@@ -41,6 +41,21 @@ function cycleLoadingMessages() {
   }, 1800);
 }
 
+async function parseApiResponse(res) {
+  const body = await res.text();
+  try {
+    return JSON.parse(body);
+  } catch {
+    const responseType = res.headers.get('content-type') || '';
+    const detail = responseType.includes('application/json')
+      ? 'invalid JSON'
+      : 'an unexpected response';
+    throw new Error(
+      `The server returned ${detail} (HTTP ${res.status}). Please try again later.`
+    );
+  }
+}
+
 function starString(rating) {
   const full = Math.round(rating);
   return '★'.repeat(full) + '☆'.repeat(5 - full);
@@ -141,7 +156,7 @@ async function handleAIAgentReply(container, review, userReplyText) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ review, userReply: userReplyText }),
     });
-    const data = await res.json();
+    const data = await parseApiResponse(res);
     loadingEl.remove();
     if (res.ok && data.reply) {
       addReplyToContainer(container, data.reply, `${review.name}'s Response`);
@@ -293,7 +308,7 @@ async function submitRepo(repoValue) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ repo: repoValue.trim() }),
     });
-    const data = await res.json();
+    const data = await parseApiResponse(res);
 
     if (!res.ok) {
       throw new Error(data.error || `Request failed (${res.status})`);
